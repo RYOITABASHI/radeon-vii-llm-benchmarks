@@ -73,6 +73,8 @@ Comparison with Gemma 4 26B-A4B IQ4_XS at 2 parallel. The total generation speed
 
 `tokens/J` is a metric obtained by dividing the number of generated tokens by the GPU energy consumed during the measurement period; larger is better in power efficiency. It is not the power consumption of the whole PC.
 
+Note: the average power figures in this table come from the aggregation on the reporting side; the busy-sample averages recorded in the sweep log (151.1 W at 175 W, 137.5 W at 150 W) cover a different sample set. Generation speed (median × 2) and the temperature trend agree between the two aggregations.
+
 At the 150W setting, generation speed was maintained at about 95% relative to the 200W setting. This result is consistent with the hypothesis that the generation processing this time is strongly influenced by memory bandwidth. However, the bottleneck was not determined by detailed profiling inside the GPU.
 
 By maintaining the fan speed at about 2,600rpm, the steady-state junction temperature at the same 150W setting dropped from 97.4°C to 81.3°C. No additional cooling parts or GPU disassembly were necessary.
@@ -96,10 +98,10 @@ Using the same 15 questions, I compared the models under single-request inferenc
 
 | Model | Correct | Tools | JSON | Generation speed | Prompt processing | Total time | Max VRAM | J/correct answer | tokens/J |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| MiniCPM5-15B-A2.5B Q4_K_M | 15/15 | 5/5 | 3/3 | 106.2 t/s | 378.5 t/s | 31.2 s | 9.2GB | 298 | 0.656 |
-| gpt-oss-20b MXFP4 | 14/15 | 5/5 | 2/3 | 103.5 t/s | 278.9 t/s | 31.8 s | 11.5GB | 332 | 0.614 |
-| Gemma 4 26B-A4B IQ4_XS | 14/15 | 5/5 | 3/3 | 69.0 t/s | 265.9 t/s | 144.6 s | 13.8GB | 1,419 | 0.474 |
-| Ternary Bonsai 2.5 27B Q2_0 | 14/15 | 5/5 | 3/3 | 21.8 t/s | 77.4 t/s | 192.8 s | 8.4GB | 1,963 | 0.138 |
+| MiniCPM5-15B-A2.5B Q4_K_M | 15/15 | 5/5 | 3/3 | 106.2 t/s | 378.5 t/s | 31.2 s | 8.98GiB | 298 | 0.656 |
+| gpt-oss-20b MXFP4 | 14/15 | 5/5 | 2/3 | 103.5 t/s | 278.9 t/s | 31.8 s | 11.23GiB | 332 | 0.614 |
+| Gemma 4 26B-A4B IQ4_XS | 14/15 | 5/5 | 3/3 | 69.0 t/s | 265.9 t/s | 144.6 s | 13.43GiB | 1,419 | 0.474 |
+| Ternary Bonsai 2.5 27B Q2_0 | 14/15 | 5/5 | 3/3 | 21.8 t/s | 77.4 t/s | 192.8 s | 8.17GiB | 1,963 | 0.138 |
 
 MiniCPM5 was the best in the overall evaluation of speed, power efficiency, and correct-answer rate. The smallest maximum VRAM usage was Bonsai's.
 
@@ -210,7 +212,7 @@ What this result shows is the importance of evaluating a model's capability and 
 
 ## 6. Main Topic 2: Long-Context Processing and the Context Cache
 
-For the resident model, MiniCPM5-15B-A2.5B Q4_K_M, I set 65,536 tokens per slot and 131,072 tokens across 2 slots in total. The reported VRAM usage was 12.3/16.4GB.
+For the resident model, MiniCPM5-15B-A2.5B Q4_K_M, I set 65,536 tokens per slot and 131,072 tokens across 2 slots in total. VRAM usage was 12,443 MiB (approx. 12.2 GiB) out of a total of 16,368 MiB (approx. 16.0 GiB).
 
 I evaluated long-context processing by embedding a passphrase in the middle of a document and having the model extract that information. Input lengths are shown as measured token counts, not nominal values converted from character counts.
 
@@ -335,7 +337,7 @@ The next stage is to connect llm-box to Shelly's actual development work and com
 | Mesa | 25.2.8 (RADV) |
 | llama.cpp | b12973, commit `59b716523f1ba73be12a9f0f51eb4c072b7fa523` (2026-12-03 13:43:35 -0800), GNU 13.3.0 |
 | Backend | Vulkan |
-| Preliminary evaluation | 15 questions, single-request inference, ctx 16,384, temperature 0, output limit 1,024 tokens, each model's bundled chat template |
+| Preliminary evaluation | 15 questions, single-request inference, ctx 16,384, temperature 0, per-task output limit (1,024 or 2,048 tokens), each model's bundled chat template |
 | Agent evaluation | 8 task types, 2 parallel and 4 parallel, condition C 4 runs each, 64 trials in total per model |
 | Agent evaluation change conditions | Reasoning history preservation; temperature 1.0 / top_p 1.0 for gpt-oss only; up to 1 retry on HTTP 500 |
 | Power / cooling | As stated in the table for each test. In resident operation, 150W + temperature-linked fan curve |
