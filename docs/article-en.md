@@ -11,7 +11,7 @@ I built "llm-box," a resident local AI agent server, around a Radeon VII (16GB H
 - By reusing the context cache, the input ingestion time for roughly 31K tokens was reduced from 75 seconds to 0.4 seconds
 - Implemented: a 150W power cap, temperature-linked fan control, API authentication, remote monitoring, and automatic recovery after reboot
 
-At this price point, I achieved a configuration that can serve as a first choice for everyday agent work. However, applying it to actual development work is the next verification task, and it has not been established as a replacement for cloud AI.
+At this price point, I achieved a configuration that can serve as a practical candidate for agent work centred on short tool-use tasks. However, applying it to actual development work is the next verification task, and it has not been established as a replacement for cloud AI.
 
 The subject of this article is not speed alone. The important findings this time are that **even with the same GPU and the same model, the design of the execution infrastructure (the harness) greatly affects an agent's success rate**, and that **the long-document ingestion cost of an older-generation GPU can be greatly reduced by reusing the context cache**.
 
@@ -103,7 +103,7 @@ Using the same 15 questions, I compared the models under single-request inferenc
 | Gemma 4 26B-A4B IQ4_XS | 14/15 | 5/5 | 3/3 | 69.0 t/s | 265.9 t/s | 144.6 s | 13.43GiB | 1,419 | 0.474 |
 | Ternary Bonsai 2.5 27B Q2_0 | 14/15 | 5/5 | 3/3 | 21.8 t/s | 77.4 t/s | 192.8 s | 8.17GiB | 1,963 | 0.138 |
 
-MiniCPM5 was the best in the overall evaluation of speed, power efficiency, and correct-answer rate. The smallest maximum VRAM usage was Bonsai's.
+In this 15-question, temperature-0 preliminary evaluation, MiniCPM5 led in speed, power efficiency, and correct-answer rate. Note that temperature 0 was a uniform setting for all four models and differs from each model's recommended sampling (gpt-oss: temperature 1.0 / top_p 1.0; MiniCPM5: 1.0 / 0.8, among others). Re-measurement at recommended settings was performed only for gpt-oss, in Test B. The smallest maximum VRAM usage was Bonsai's.
 
 The breakdown of the failures is as follows.
 
@@ -171,11 +171,11 @@ The difference between 57/64 and 56/64 under the final conditions is only one tr
 | Long autonomous task (long_autonomous) | 0/8 | 1/8 |
 | The other 7 types (total) | 56/56 | 56/56 |
 
-The failures were concentrated in the long autonomous task. Both models passed every trial of the short practical tasks (file editing, multi-step tool use, instruction following, self-correction), and long autonomous work remained the shared weakness. When delegating work to an agent, this result indicates that splitting the work into small units is more effective than handing over a long autonomous task as-is.
+The failures were concentrated in the long autonomous task. Both models passed every trial of the short practical tasks (file editing, multi-step tool use, instruction following, self-correction), and long autonomous work remained the shared weakness. When delegating work to an agent, this result suggests splitting the work into small units as a promising design candidate, rather than handing over a long autonomous task as-is (the effect of splitting itself was not measured here).
 
 The picture also changes for energy efficiency. In Test C, GPU energy per correct answer was approx. 1,850 J for MiniCPM5 and approx. 1,826 J for gpt-oss — essentially even. The efficiency advantage for MiniCPM5 seen in the Section 4 preliminary evaluation (15 short questions) did not reproduce on the real agent tasks. Efficiency comparisons depend on the task type.
 
-As related published reports, [llama.cpp Issue #32964](https://github.com/ggml-org/llama.cpp/issues/32964) reports a case in which a reproduced error was resolved by preserving the reasoning history during tool calls as `reasoning_content`. Also, in [Issue #27720](https://github.com/ggml-org/llama.cpp/issues/27720), Harmony-format corruption was reported even at temperature 1.0. These reinforce the causal hypothesis here, but they are not an independent reproduction in the same environment.
+As related published reports, [llama.cpp Issue #32964](https://github.com/ggml-org/llama.cpp/issues/32964) reports a case in which a reproduced error was resolved by preserving the reasoning history during tool calls as `reasoning_content`. Also, in [Issue #27720](https://github.com/ggml-org/llama.cpp/issues/27720), another cause was initially suspected, but the failure was ultimately attributed to not round-tripping the reasoning history (`reasoning_content`), and preserving it resolved the problem (temperature was not the cause). These reinforce the causal hypothesis here, but they are not an independent reproduction in the same environment. Note that #32964 remains open as an unconfirmed bug (bug-unconfirmed).
 
 ### 5.2 The cost of preserving reasoning history
 

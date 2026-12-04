@@ -15,7 +15,7 @@ Full write-up: [docs/article-en.md](docs/article-en.md) (English) / [docs/articl
 | Context capacity | 64K × 2 slots | 131,072 total, VRAM 12,443 MiB used / 16,368 MiB total |
 | Generation after 58.7K-token ingestion | 52.7 t/s | Needle extraction succeeded at every tested length |
 | Cached prompt re-read (~31K tokens) | 75 s → 0.4 s | −99.47% prompt-processing time (longest-prefix slot cache) |
-| Power cap | 150 W | Junction temperature steady at 79 °C with a temperature-linked fan curve |
+| Power cap | 150 W | Junction temperature steady at 79 °C with a temperature-linked fan curve (10-minute load test) |
 | Agent task success (gpt-oss-20b) | 56.3% → 89.1% | Harness fixes only; same GPU, same model |
 
 ## The two findings that matter
@@ -23,7 +23,7 @@ Full write-up: [docs/article-en.md](docs/article-en.md) (English) / [docs/articl
 1. **Harness design strongly influences agent success rates.** The staged tests support the harness as a major factor in gpt-oss-20b's agent-task failures: it dropped `reasoning_content` from tool-call history, and sampling ignored the model's recommended settings (a strict causal claim is not made; see the article). Fixing only the harness (staged A/B/C conditions, 64 repeated trials in the final condition) moved observed success from 9/16 to 57/64, close to MiniCPM5's 56/64 in observed rate (statistical equivalence was not tested).
 
    In the final condition, the failures of both models were concentrated in the single long-autonomous task type (MiniCPM5 0/8, gpt-oss 1/8); on the other seven task types both models passed every trial (56/56). GPU energy per correct answer was also nearly even (approx. 1,850 J vs 1,826 J).
-2. **Prompt caching can substantially reduce long-context ingestion cost.** A first read of a ~31K-token context costs 75 s on this GPU; a re-read with the same prefix costs 0.4 s of prompt processing. Agent workloads that keep a stable context per agent slot pay the ingestion cost once.
+2. **Prompt caching can substantially reduce long-context ingestion cost.** A first read of a ~31K-token context costs 75 s on this GPU; a re-read with the same prefix costs 0.4 s of prompt processing. Agent workloads that keep a stable context per agent slot pay the ingestion cost once, under the tested conditions (a lost cache forces a re-read).
 
 ![Harness improvements](charts/harness-success.svg)
 ![Cache reuse](charts/cache-reuse.svg)
@@ -31,7 +31,7 @@ Full write-up: [docs/article-en.md](docs/article-en.md) (English) / [docs/articl
 
 ## Repository layout
 
-- `docs/` — the full technical article (Japanese)
+- `docs/` — the full technical article (English and Japanese)
 - `benchmarks/` — measurement harnesses (model bench, agent bench with staged conditions, long-context and load tests)
 - `tasks/` — task definitions for the model bench and agent bench
 - `graders/` — how scoring works (per-task mechanical verification)
