@@ -9,6 +9,10 @@ import glob, json, os, subprocess, sys, threading, time, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from modelbench_tasks import TASKS  # noqa: E402
 
+# Repository layout: task definitions live in ../tasks
+import os as _os_boot, sys as _sys_boot
+_sys_boot.path.insert(0, _os_boot.path.join(_os_boot.path.dirname(_os_boot.path.abspath(__file__)), "..", "tasks"))
+
 BIN = os.path.expanduser("~/src/llama.cpp/build/bin/llama-server")
 PORT = 8090
 CTX, NP = 16384, 1

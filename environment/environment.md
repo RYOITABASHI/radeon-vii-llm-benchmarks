@@ -29,4 +29,6 @@ against the distributor repository's published hash on 2026-12-04:
 `llm-box-monitor.py` samples amdgpu telemetry (junction/edge temperature, power
 draw, fan RPM, VRAM) and llama-server state, and keeps a rolling history.
 Energy figures (tokens/J, J per correct answer) are computed from these samples;
-they are GPU-reported values, not wall-socket measurements.
+they are GPU-reported values, not wall-socket measurements. The benchmark code
+samples `power1_average` (falling back to `power1_input`) roughly every 0.5 s
+and integrates power over actual elapsed time measured with a monotonic clock.

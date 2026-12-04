@@ -6,7 +6,7 @@
 
 I built "llm-box," a resident local AI agent server, around a Radeon VII (16GB HBM2), a GPU released in 2019, for a new-purchase cost of ¥49,000. This article is the record of its measurements.
 
-- Single-request generation 106.2 t/s; two-slot parallel total 136 t/s
+- Single-request generation 106.2 t/s; two-slot parallel total approx. 135 t/s
 - Context capacity of 64K × 2 parallel slots; successful information extraction from a long document of 58,680 tokens
 - By reusing the context cache, the input ingestion time for roughly 31K tokens was reduced from 75 seconds to 0.4 seconds
 - Implemented: a 150W power cap, temperature-linked fan control, API authentication, remote monitoring, and automatic recovery after reboot
@@ -82,9 +82,9 @@ By maintaining the fan speed at about 2,600rpm, the steady-state junction temper
 | Conditions | Total generation / processing speed | Junction temperature | Test duration |
 |---|---:|---|---:|
 | Gemma 4, 150W, fan fixed | 92.2 t/s | Steady-state average 83.4°C, max 86°C | 120 minutes |
-| MiniCPM5, 150W, temperature-linked fan curve | Approx. 136 t/s | Stable at 79°C | 10 minutes |
+| MiniCPM5, 150W, temperature-linked fan curve | Approx. 135 t/s | Stable at 79°C | 10 minutes |
 
-MiniCPM5's 136 t/s is the value obtained by dividing the total of 81,600 output tokens generated over 10 minutes at 2 parallel (input tokens not included) by the elapsed time, and its aggregation method differs from Gemma 4's per-request generation-speed median × 2. The model and the load duration also differ, so this is not a strict same-conditions comparison.
+MiniCPM5's generation speed is 134.7 t/s: the total of 81,600 output tokens generated at 2 parallel (input tokens not included) divided by the actual elapsed time of 606 seconds; this article writes it as approx. 135 t/s. Dividing by the configured 600-second load duration gives 136.0 t/s. Its aggregation method differs from Gemma 4's per-request generation-speed median × 2, and the model and load duration also differ, so this is not a strict same-conditions comparison.
 
 The resident settings were set to **150W + a temperature-linked fan curve**. The fan is controlled in stages according to temperature, and a fail-safe (a mechanism that returns to the safe side in the event of an abnormality) is provided so that if the control process terminates abnormally, control returns to automatic.
 
@@ -162,6 +162,17 @@ In Test B, request_errors fell to 0, while one content error appeared. In the re
 
 The difference between 57/64 and 56/64 under the final conditions is only one trial, and the two models' observed success rates are close. Neither statistical equivalence nor the superiority of one model has been proven.
 
+#### Breakdown by task type (Test C, 64 trials, re-aggregated)
+
+| Task type | MiniCPM5 | gpt-oss-20b |
+|---|---:|---:|
+| Long autonomous task (long_autonomous) | 0/8 | 1/8 |
+| The other 7 types (total) | 56/56 | 56/56 |
+
+The failures were concentrated in the long autonomous task. Both models passed every trial of the short practical tasks (file editing, multi-step tool use, instruction following, self-correction), and long autonomous work remained the shared weakness. When delegating work to an agent, this result indicates that splitting the work into small units is more effective than handing over a long autonomous task as-is.
+
+The picture also changes for energy efficiency. In Test C, GPU energy per correct answer was approx. 1,850 J for MiniCPM5 and approx. 1,826 J for gpt-oss — essentially even. The efficiency advantage for MiniCPM5 seen in the Section 4 preliminary evaluation (15 short questions) did not reproduce on the real agent tasks. Efficiency comparisons depend on the task type.
+
 As related published reports, [llama.cpp Issue #32964](https://github.com/ggml-org/llama.cpp/issues/32964) reports a case in which a reproduced error was resolved by preserving the reasoning history during tool calls as `reasoning_content`. Also, in [Issue #27720](https://github.com/ggml-org/llama.cpp/issues/27720), Harmony-format corruption was reported even at temperature 1.0. These reinforce the causal hypothesis here, but they are not an independent reproduction in the same environment.
 
 ### 5.2 The cost of preserving reasoning history
@@ -229,6 +240,8 @@ llama-server's context cache reuses the computation results for the prefix (the 
 |---|---:|
 | Reading a document of approx. 31K tokens for the first time | 75 s |
 | Same document, changing only the question | 0.4 s |
+
+Note on this row: the changed question asked about the content of item 10 of the document, not the passphrase, so the passphrase-extraction check does not apply to it. The 0.4 s is the measured ingestion (prompt-processing) time; the cache effect is evaluated by this speed and is separate from answer quality. On the completely identical re-send, passphrase extraction also succeeded.
 | Re-sending a completely identical request | 0.4 s |
 | Reusing a context of approx. 58.7K tokens | 0.7 s |
 
@@ -248,7 +261,7 @@ Under the assumption that the cache is maintained, the burden of the first inges
 
 - In the 32K-class 2-parallel test, information extraction succeeded in both, and the simultaneous-execution wall-clock time was about 106 seconds. However, one of them used the cache and finished ingestion in about 3 seconds, so this must be distinguished from 2-parallel performance in a completely cold state.
 - Extracting the passphrase demonstrates the ability to reference information within a long document, but it does not prove deep understanding of the entire document or success at complex reasoning.
-- In the 58,680-token test, I also checked the response text. It answered the passphrase in the middle and item No. 650 at the end correctly, the response ended naturally, and the sentence repetition rate was 0.0. Under the conditions of Q4_K_M, llama.cpp b12973, Vulkan, and 58,680 tokens, no generation loop was observed, but this does not deny its occurrence near 65K or under other settings.
+- In the 58,680-token test, I also checked the response text. It answered the passphrase in the middle and item No. 650 at the end correctly, the response ended naturally, and the repetition rate was 0.0. Note that the passphrase check targets the combined string of the response body and the reasoning content, not the final response body alone, and the repetition rate is the duplication rate of 20-character chunks, not a per-sentence rate. Under the conditions of Q4_K_M, llama.cpp b12973, Vulkan, and 58,680 tokens, no generation loop was observed, but this does not deny its occurrence near 65K or under other settings.
 
 ### 6.3 Design implications for Shelly
 
@@ -302,7 +315,7 @@ The next stage is to connect llm-box to Shelly's actual development work and com
 - This verification is a measurement on a single actual machine and a single GPU unit, and the effects of unit-to-unit variation and environmental differences cannot be excluded.
 - The agent evaluation tasks are 8 types, relatively small in scale, and autonomous work lasting several tens of minutes and actual development work itself have not been verified. Comparison on 20–30 real Shelly tasks is the next task.
 - The preliminary evaluation is a small-scale one of 15 questions and does not indicate the overall superiority or inferiority of the models' capabilities.
-- Power values are based on sampling of the values reported by amdgpu. The details of the integration method (sampling interval, integration procedure) are to be published in the reproduction repository together with the measurement code.
+- Power values are based on sampling of the values reported by amdgpu. The measurement code reads power1_average (or power1_input when the former does not exist) at intervals of about 0.5 seconds and integrates it over the actual elapsed time, using a monotonic clock.
 - Long-duration operation (several hours or more) under the fan-curve settings and behavior at summer room temperatures have not been verified, and monitoring will continue.
 - Regarding generation loops, I limit the record to the fact that none were observed under the conditions of this verification (up to 58,680 tokens). Behavior with longer contexts and under other settings has not been verified.
 - The complete launch arguments for each test, build options, task definitions and grading scripts, and raw logs are to be collected and published in the reproduction repository. The appendix of this article lists only the main conditions.
@@ -366,7 +379,7 @@ The revisions are the head commits of each repository at the time of verificatio
 
 Internal addresses, authentication information, and personal paths have been omitted for publication. The actually applied values for the KV type and batch will be additionally confirmed from the startup logs. The above are the resident settings and do not mean that the launch arguments were identical for all tests.
 
-The agent evaluation defined a maximum number of steps (max_steps) for each task and was graded mechanically with per-task verification scripts. GPU power is based on sampling of the values reported by amdgpu. The details of the integration method require confirmation of the measurement code.
+The agent evaluation defined a maximum number of steps (max_steps) for each task and was graded mechanically with per-task verification scripts. GPU power was sampled from amdgpu-reported values at intervals of about 0.5 seconds (power1_average preferred, power1_input as fallback) and integrated over the actual elapsed time.
 
 ---
 

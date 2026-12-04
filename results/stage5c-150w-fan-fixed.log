@@ -1,0 +1,27 @@
+Running as unit: gpu-fan-test.service; invocation ID: aae07c10f61349b485cbcd084ed899c4
+fan mode: fan1_enable=1 target=2742 rpm=2742
+### stage5c 150W+fan2600 start 2026-12-04T16:33:03+09:00 caps=[150] 15 min each; dmesg lines: 988
+
+================ CAP 150W ================
+power1_cap readback: 150W
+--- llama-bench @150W
+| model                          |       size |     params | backend    | ngl |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | --: | --------------: | -------------------: |
+| gemma4 26B.A4B IQ4_XS - 4.25 bpw |  12.65 GiB |    25.23 B | Vulkan     |  99 |   1 |           pp512 |        901.62 ± 6.44 |
+| gemma4 26B.A4B IQ4_XS - 4.25 bpw |  12.65 GiB |    25.23 B | Vulkan     |  99 |   1 |           tg128 |         76.69 ± 0.56 |
+server health: {"status":"ok"}
+--- summary @150W
+requests=104 ok=104 errors=0 gen_tps_median=46.0 min=45.1 max=46.9
+busy samples=52 junction max=84 first-third avg=75.8 last-third avg=83.0 edge max=62 mem max=64 power avg=142.1W fan last=2578rpm sclk last=1749Mhz
+kernel log (amdgpu timeout/reset/fault/hang):
+none
+
+power1_cap readback: 200W
+stage5c end 2026-12-04T16:48:42+09:00
+after test: pwm1_enable=2 fan1_enable=0 (2/0 = automatic)
+2026-12-04T16:32:58+09:00 llm-box gpu-fan-hold.sh[12831]: fan: rpm mode, target 2600 (max 3850)
+2026-12-04T16:48:42+09:00 llm-box systemd[1]: Stopping gpu-fan-test.service - /usr/local/sbin/gpu-fan-hold.sh 2600...
+2026-12-04T16:48:42+09:00 llm-box gpu-fan-auto.sh[16438]: 2026-12-04T16:48:42+09:00 fan returned to automatic: pwm1_enable=2 fan1_enable=0
+2026-12-04T16:48:42+09:00 llm-box systemd[1]: gpu-fan-test.service: Deactivated successfully.
+2026-12-04T16:48:42+09:00 llm-box systemd[1]: Stopped gpu-fan-test.service - /usr/local/sbin/gpu-fan-hold.sh 2600.
+2026-12-04T16:48:42+09:00 llm-box systemd[1]: gpu-fan-test.service: Consumed 1.787s CPU time.

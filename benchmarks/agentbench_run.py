@@ -9,6 +9,10 @@ Env AGENTBENCH_DRYRUN=1 runs a self-contained fake-server test (no GPU, no agent
 import json, os, statistics, subprocess, sys, threading, time, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
+# Repository layout: task definitions live in ../tasks
+import os as _os_boot, sys as _sys_boot
+_sys_boot.path.insert(0, _os_boot.path.join(_os_boot.path.dirname(_os_boot.path.abspath(__file__)), "..", "tasks"))
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 DRY = bool(os.environ.get("AGENTBENCH_DRYRUN"))

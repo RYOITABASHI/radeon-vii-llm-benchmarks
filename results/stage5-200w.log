@@ -1,0 +1,52 @@
+### part 1: power cap after boot  2026-12-04T15:20:57+09:00
+ 15:20:57 up 2 min,  1 user,  load average: 0.18, 0.10, 0.04
+● gpu-powercap.service - Set Radeon VII power cap (power1_cap)
+     Loaded: loaded (/etc/systemd/system/gpu-powercap.service; enabled; preset: enabled)
+     Active: active (exited) since Fri 2026-12-04 15:20:45 JST; 12s ago
+    Process: 1728 ExecStart=/usr/local/sbin/gpu-powercap.sh (code=exited, status=0/SUCCESS)
+   Main PID: 1728 (code=exited, status=0/SUCCESS)
+        CPU: 8ms
+
+Dec 04 15:20:45 llm-box systemd[1]: Starting gpu-powercap.service - Set Radeon VII power cap (power1_cap)...
+Dec 04 15:20:45 llm-box gpu-powercap.sh[1728]: gpu-powercap: /sys/class/drm/card0/device/hwmon/hwmon1/power1_cap requested 200W readback 200W (waited 1s)
+Dec 04 15:20:45 llm-box systemd[1]: Finished gpu-powercap.service - Set Radeon VII power cap (power1_cap).
+power1_cap readback: 200W
+llama.cpp commit: 59b716523f1ba73be12a9f0f51eb4c072b7fa523
+
+### part 2: llama-bench @200W  2026-12-04T15:20:57+09:00
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon VII (RADV VEGA20) (radv) | uma: 0 | rebar: 0 | fp16: 1 | bf16: 0 | fp4: 0 | warp size: 64 | shared memory: 65536 | int dot: 0 | matrix cores: none
+| model                          |       size |     params | backend    | ngl |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | --------------: | -------------------: |
+| llama 7B Q4_0                  |   3.56 GiB |     6.74 B | Vulkan     |  99 |           pp512 |        828.83 ± 0.56 |
+| llama 7B Q4_0                  |   3.56 GiB |     6.74 B | Vulkan     |  99 |           tg128 |         88.21 ± 0.28 |
+
+build: 59b716523 (12973)
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon VII (RADV VEGA20) (radv) | uma: 0 | rebar: 0 | fp16: 1 | bf16: 0 | fp4: 0 | warp size: 64 | shared memory: 65536 | int dot: 0 | matrix cores: none
+| model                          |       size |     params | backend    | ngl |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | --: | --------------: | -------------------: |
+| gemma4 26B.A4B IQ4_XS - 4.25 bpw |  12.65 GiB |    25.23 B | Vulkan     |  99 |   1 |           pp512 |       1000.43 ± 6.95 |
+| gemma4 26B.A4B IQ4_XS - 4.25 bpw |  12.65 GiB |    25.23 B | Vulkan     |  99 |   1 |           tg128 |         79.59 ± 1.73 |
+
+build: 59b716523 (12973)
+
+### part 3: sustained Gemma 4 inference 30 min  2026-12-04T15:21:55+09:00
+dmesg lines before load: 988
+server health: {"status":"ok"}
+0.07.347.206 I srv    load_model: initializing, n_slots = 2, n_ctx_slot = 8192, kv_unified = 'false'
+load end 2026-12-04T15:52:16+09:00
+
+### results
+requests: 220 ok=220 errors=0
+gen t/s per request (2 concurrent): median=48.2 min=47.1 max=49.6; first5 median=48.8 last5 median=48.8
+prompt t/s: median=82.3
+sensor samples: 122 (15 s)
+junction max=99 first-third avg=90.0 last-third avg=96.8; edge max=69; mem max=71
+power avg=168.0W max=255.0W; cap=200W; fan last=2912rpm
+
+kernel log (amdgpu timeout/reset/fault/hang):
+[    7.170824] [drm:smu_v11_0_i2c_transmit [amdgpu]] *ERROR* Received I2C_NAK_7B_ADDR_NOACK !!!
+[    7.171263] [drm:smu_v11_0_i2c_xfer [amdgpu]] *ERROR* WriteI2CData() - I2C error occurred :1
+[    7.171770] [drm:amdgpu_ras_eeprom_init [amdgpu]] *ERROR* Failed to read EEPROM table header, res:-5
+stage5 end 2026-12-04T15:52:16+09:00

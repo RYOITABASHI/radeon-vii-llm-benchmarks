@@ -1,0 +1,32 @@
+### stage5b sweep start 2026-12-04T15:53:22+09:00 caps=[175 150] 15 min each; dmesg lines: 988
+
+================ CAP 175W ================
+power1_cap readback: 175W
+--- llama-bench @175W
+| model                          |       size |     params | backend    | ngl |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | --: | --------------: | -------------------: |
+| gemma4 26B.A4B IQ4_XS - 4.25 bpw |  12.65 GiB |    25.23 B | Vulkan     |  99 |   1 |           pp512 |        957.70 ± 6.51 |
+| gemma4 26B.A4B IQ4_XS - 4.25 bpw |  12.65 GiB |    25.23 B | Vulkan     |  99 |   1 |           tg128 |         78.51 ± 0.38 |
+server health: {"status":"ok"}
+--- summary @175W
+requests=108 ok=108 errors=0 gen_tps_median=47.5 min=46.5 max=48.5
+busy samples=46 junction max=99 first-third avg=93.9 last-third avg=95.8 edge max=71 mem max=73 power avg=151.1W fan last=2118rpm sclk last=1801Mhz
+kernel log (amdgpu timeout/reset/fault/hang):
+none
+
+================ CAP 150W ================
+power1_cap readback: 150W
+--- llama-bench @150W
+| model                          |       size |     params | backend    | ngl |  fa |            test |                  t/s |
+| ------------------------------ | ---------: | ---------: | ---------- | --: | --: | --------------: | -------------------: |
+| gemma4 26B.A4B IQ4_XS - 4.25 bpw |  12.65 GiB |    25.23 B | Vulkan     |  99 |   1 |           pp512 |        900.21 ± 5.54 |
+| gemma4 26B.A4B IQ4_XS - 4.25 bpw |  12.65 GiB |    25.23 B | Vulkan     |  99 |   1 |           tg128 |         77.35 ± 0.21 |
+server health: {"status":"ok"}
+--- summary @150W
+requests=104 ok=104 errors=0 gen_tps_median=45.5 min=44.8 max=46.3
+busy samples=51 junction max=102 first-third avg=93.2 last-third avg=99.2 edge max=78 mem max=79 power avg=137.5W fan last=1453rpm sclk last=808Mhz
+kernel log (amdgpu timeout/reset/fault/hang):
+none
+
+power1_cap readback: 200W
+stage5b end 2026-12-04T16:24:51+09:00

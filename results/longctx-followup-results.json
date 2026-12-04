@@ -1,0 +1,56 @@
+[
+ {
+  "tag": "cache-cold-32k",
+  "wall_s": 76.1,
+  "prompt_tokens": 31410,
+  "prompt_tps": 209.4,
+  "prompt_ms": 75085,
+  "gen_tps": 66.4,
+  "needle_ok": true
+ },
+ {
+  "tag": "cache-sharedprefix-32k",
+  "wall_s": 2.3,
+  "prompt_tokens": 31405,
+  "prompt_tps": 63.1,
+  "prompt_ms": 396,
+  "gen_tps": 65.0,
+  "needle_ok": false
+ },
+ {
+  "tag": "cache-identical-32k",
+  "wall_s": 1.4,
+  "prompt_tokens": 31410,
+  "prompt_tps": 76.0,
+  "prompt_ms": 394,
+  "gen_tps": 65.2,
+  "needle_ok": true
+ },
+ {
+  "tag": "single-60000-true",
+  "wall_s": 265.5,
+  "prompt_tokens": 58680,
+  "prompt_tps": 132.5,
+  "prompt_ms": 263325,
+  "gen_tps": 52.7,
+  "needle_ok": true
+ },
+ {
+  "tag": "parallel32-0",
+  "wall_s": 105.7,
+  "prompt_tokens": 31410,
+  "prompt_tps": 0.3,
+  "prompt_ms": 3030,
+  "gen_tps": 0.6,
+  "needle_ok": true
+ },
+ {
+  "tag": "parallel32-1",
+  "wall_s": 106.0,
+  "prompt_tokens": 31410,
+  "prompt_tps": 274.7,
+  "prompt_ms": 103122,
+  "gen_tps": 44.8,
+  "needle_ok": true
+ }
+]
