@@ -1,0 +1,143 @@
+[
+ {
+  "model": "MiniCPM5-15B-A2.5B-Q4_K_M",
+  "np": 2,
+  "ctx": 32768,
+  "passed": 7,
+  "total": 8,
+  "outcomes": {
+   "pass": 7,
+   "truncated": 1
+  },
+  "passed_first_try": 7,
+  "passed_after_retry": 0,
+  "retries_total": 0,
+  "by_category": {
+   "file_edit": "2/2",
+   "instruction_following": "1/1",
+   "long_autonomous": "0/1",
+   "long_instruction": "1/1",
+   "multi_step_tools": "2/2",
+   "self_correction": "1/1"
+  },
+  "wall_s": 98.4,
+  "energy_j": 13349.9,
+  "energy_wh": 3.708,
+  "tokens_total": 10219,
+  "tokens_per_j": 0.765,
+  "energy_per_pass_j": 1907.1,
+  "passed_per_wh": 1.89,
+  "tasks_per_hour": 292.7,
+  "vram_max_mib": 9644,
+  "junction_max_c": 81,
+  "gen_tps_median": 63.2,
+  "prompt_tps_median": 516.0,
+  "build_info": "b12973-59b716523"
+ },
+ {
+  "model": "MiniCPM5-15B-A2.5B-Q4_K_M",
+  "np": 4,
+  "ctx": 49152,
+  "passed": 7,
+  "total": 8,
+  "outcomes": {
+   "pass": 7,
+   "truncated": 1
+  },
+  "passed_first_try": 7,
+  "passed_after_retry": 0,
+  "retries_total": 0,
+  "by_category": {
+   "file_edit": "2/2",
+   "instruction_following": "1/1",
+   "long_autonomous": "0/1",
+   "long_instruction": "1/1",
+   "multi_step_tools": "2/2",
+   "self_correction": "1/1"
+  },
+  "wall_s": 90.0,
+  "energy_j": 11406.4,
+  "energy_wh": 3.168,
+  "tokens_total": 10120,
+  "tokens_per_j": 0.887,
+  "energy_per_pass_j": 1629.5,
+  "passed_per_wh": 2.21,
+  "tasks_per_hour": 319.9,
+  "vram_max_mib": 10088,
+  "junction_max_c": 82,
+  "gen_tps_median": 33.8,
+  "prompt_tps_median": 450.2,
+  "build_info": "b12973-59b716523"
+ },
+ {
+  "model": "gpt-oss-20b-MXFP4",
+  "np": 2,
+  "ctx": 32768,
+  "passed": 6,
+  "total": 8,
+  "outcomes": {
+   "pass": 6,
+   "capability": 1,
+   "truncated": 1
+  },
+  "passed_first_try": 6,
+  "passed_after_retry": 0,
+  "retries_total": 0,
+  "by_category": {
+   "file_edit": "2/2",
+   "instruction_following": "1/1",
+   "long_autonomous": "0/1",
+   "long_instruction": "0/1",
+   "multi_step_tools": "2/2",
+   "self_correction": "1/1"
+  },
+  "wall_s": 106.4,
+  "energy_j": 13892.9,
+  "energy_wh": 3.859,
+  "tokens_total": 9049,
+  "tokens_per_j": 0.651,
+  "energy_per_pass_j": 2315.5,
+  "passed_per_wh": 1.55,
+  "tasks_per_hour": 270.6,
+  "vram_max_mib": 11915,
+  "junction_max_c": 79,
+  "gen_tps_median": 54.7,
+  "prompt_tps_median": 306.3,
+  "build_info": "b12973-59b716523"
+ },
+ {
+  "model": "gpt-oss-20b-MXFP4",
+  "np": 4,
+  "ctx": 49152,
+  "passed": 7,
+  "total": 8,
+  "outcomes": {
+   "pass": 7,
+   "truncated": 1
+  },
+  "passed_first_try": 7,
+  "passed_after_retry": 0,
+  "retries_total": 0,
+  "by_category": {
+   "file_edit": "2/2",
+   "instruction_following": "1/1",
+   "long_autonomous": "0/1",
+   "long_instruction": "1/1",
+   "multi_step_tools": "2/2",
+   "self_correction": "1/1"
+  },
+  "wall_s": 95.0,
+  "energy_j": 11818.0,
+  "energy_wh": 3.283,
+  "tokens_total": 7748,
+  "tokens_per_j": 0.656,
+  "energy_per_pass_j": 1688.3,
+  "passed_per_wh": 2.13,
+  "tasks_per_hour": 303.2,
+  "vram_max_mib": 12323,
+  "junction_max_c": 79,
+  "gen_tps_median": 26.0,
+  "prompt_tps_median": 265.9,
+  "build_info": "b12973-59b716523"
+ }
+]

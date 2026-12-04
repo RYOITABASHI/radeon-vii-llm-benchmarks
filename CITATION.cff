@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use these measurements or harnesses, please cite this repository."
+title: "radeon-vii-llm-benchmarks: A ¥49,000 Local AI Agent Server Built Around a 2019 Radeon VII — Measured Benchmarks"
+authors:
+  - family-names: Itabashi
+    given-names: Ryo
+version: 1.0.0
+date-released: 2026-12-04
+license: MIT
+keywords:
+  - llama.cpp
+  - Radeon VII
+  - local LLM
+  - agent harness
+  - prompt caching
+  - MiniCPM5
+abstract: >-
+  Measured benchmarks of a resident local-LLM inference server built from used
+  parts (Radeon VII 16GB, i7-3770, DDR3 16GB) running llama.cpp (Vulkan) under
+  a 150W power cap: model comparison, staged agent-harness evaluation showing
+  success-rate changes from harness design alone, long-context ingestion and
+  generation measurements up to ~59K tokens, and prompt-cache reuse effects.

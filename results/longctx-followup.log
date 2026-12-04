@@ -1,0 +1,4 @@
+main run finished, followup starting
+{"tag": "cache-cold-32k", "wall_s": 76.1, "prompt_tokens": 31410, "prompt_tps": 209.4, "prompt_ms": 75085, "gen_tps": 66.4, "needle_ok": true}
+{"tag": "cache-sharedprefix-32k", "wall_s": 2.3, "prompt_tokens": 31405, "prompt_tps": 63.1, "prompt_ms": 396, "gen_tps": 65.0, "needle_ok": false}
+{"tag": "cache-identical-32k", "wall_s": 1.4, "prompt_tokens": 31410, "prompt_tps": 76.0, "prompt_ms": 394, "gen_tps": 65.2, "needle_ok": true}

@@ -1,0 +1,28 @@
+{"tag": "single-4000", "wall_s": 9.4, "prompt_tokens": 6120, "prompt_tps": 767.4, "prompt_ms": 7969, "gen_tps": 89.7, "needle_ok": true, "answer_head": "We need answer in Japanese? User asks: \"以下は長い文書です。読んだうえで、最後の質問に答えてください。... 検証用の合"}
+{"tag": "single-16000", "wall_s": 64.1, "prompt_tokens": 23850, "prompt_tps": 333.4, "prompt_ms": 62276, "gen_tps": 71.7, "needle_ok": true, "answer_head": "We need answer in Japanese? User asks: \"文書の途中にあった検証用の合言葉を、そのまま答えてください。合言葉だけを答えるこ"}
+{"tag": "single-32000", "wall_s": 203.6, "prompt_tokens": 47520, "prompt_tps": 176.4, "prompt_ms": 201390, "gen_tps": 57.1, "needle_ok": true, "answer_head": "We need answer only the verification password as given. Need identify \"文書の途中にあった"}
+Traceback (most recent call last):
+  File "/tmp/longctx.py", line 47, in <module>
+    r = call(build(target), f"single-{target}")
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/longctx.py", line 31, in call
+    with urllib.request.urlopen(req, timeout=1800) as r:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 521, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 630, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 559, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 639, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 400: Bad Request

@@ -1,0 +1,4 @@
+658e7b698a9ad0a7bd061b9a676a48c5c6acc0cf8bb98e327d6b3c8b306cf523  /home/llm/models/MiniCPM5-15B-A2.5B-Q4_K_M.gguf
+27cd6c432c7672cb812a92f611cf3ba7bbc35928262bb1e1253ff4ee6ae35901  /home/llm/models/gpt-oss-20b-MXFP4.gguf
+babd1e389d386352f71600765d37390f7dc993fbfad6725caccf996ffe34aecf  /home/llm/models/gemma-4-26B-A4B-it-UD-IQ4_XS.gguf
+84496171ca79d4d33fb45612a2afd8303ec494baf916281023b7dc9cb3b3b9fa  /home/llm/models/Ternary-Bonsai-2.5-27B-Q2_0.gguf
